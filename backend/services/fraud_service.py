@@ -1,400 +1,199 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import os
-from typing import Any, Dict, List
+import sqlite3
+from pathlib import Path
+from typing import Any
 
-import pandas as pd
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+PROJECT_DIR = BACKEND_DIR.parent
+FRAUD_FILE = PROJECT_DIR / "data" / "fraud.csv"
+DB_PATH = BACKEND_DIR / "data" / "predictions.db"
 
-
-# ============================================================
-# DATASET PATH
-# ============================================================
-
-BACKEND_DIR = os.path.dirname(
-    os.path.dirname(
-        os.path.abspath(__file__)
-    )
-)
-
-PROJECT_DIR = os.path.dirname(
-    BACKEND_DIR
-)
-
-FRAUD_FILE = os.path.join(
-    PROJECT_DIR,
-    "data",
-    "fraud.csv",
-)
-
-
-# ============================================================
-# SERVICE
-# ============================================================
 
 class FraudService:
 
-    # --------------------------------------------------------
-    # LOAD DATA
-    # --------------------------------------------------------
+    @staticmethod
+    def load_data():
+        """Keep the original CSV available for legacy investigation only."""
+        if not FRAUD_FILE.exists():
+            raise FileNotFoundError(f"Dataset not found: {FRAUD_FILE}")
+
+        import pandas as pd
+        return pd.read_csv(FRAUD_FILE)
 
     @staticmethod
-    def load_data() -> pd.DataFrame:
+    def _rows():
+        if not DB_PATH.exists():
+            return []
 
-        if not os.path.exists(
-            FRAUD_FILE
-        ):
-            raise FileNotFoundError(
-                f"Dataset not found: {FRAUD_FILE}"
-            )
-
-        df = pd.read_csv(
-            FRAUD_FILE
-        )
-
-        return df
-
-
-    # --------------------------------------------------------
-    # DASHBOARD STATISTICS
-    # --------------------------------------------------------
-
-    @staticmethod
-    def dashboard() -> Dict[str, Any]:
-
-        df = FraudService.load_data()
-
-        if df.empty:
-            return {
-                "success": True,
-                "transactions": 0,
-                "frauds": 0,
-                "fraud_rate": 0,
-                "risk_score": 0,
-                "revenue_saved": 0,
+        with sqlite3.connect(str(DB_PATH), timeout=30) as conn:
+            conn.row_factory = sqlite3.Row
+            tables = {
+                row[0] for row in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type='table'"
+                )
             }
 
-        transactions = int(
-            len(df)
-        )
+            merged = {}
 
-        frauds = int(
-            pd.to_numeric(
-                df["Fraud"],
-                errors="coerce",
+            for table in ("predictions", "prediction_records"):
+                if table not in tables:
+                    continue
+
+                for raw in conn.execute(f'SELECT * FROM "{table}"'):
+                    item = dict(raw)
+                    rid = item.get("id") or item.get("prediction_id")
+                    if not rid:
+                        continue
+
+                    current = merged.setdefault(str(rid), {})
+                    for key, value in item.items():
+                        if value is not None:
+                            current[key] = value
+
+            return sorted(
+                merged.values(),
+                key=lambda x: str(x.get("created_at") or ""),
+                reverse=True
             )
-            .fillna(0)
-            .sum()
+
+    @staticmethod
+    def _is_fraud(value):
+        label = str(value or "").strip().upper()
+        label = label.replace("-", "_").replace(" ", "_")
+        return (
+            "FRAUD" in label
+            and "NOT_FRAUD" not in label
+            and "SAFE" not in label
         )
 
-        fraud_rate = (
-            frauds
-            /
-            transactions
-            *
-            100
-            if transactions
-            else 0
-        )
+    @staticmethod
+    def _is_safe(value):
+        label = str(value or "").strip().upper().replace(" ", "_")
+        return label in {"SAFE", "PREDICTED_SAFE", "NOT_FRAUD", "0", "FALSE"}
 
-        amount = (
-            pd.to_numeric(
-                df["Amount"],
-                errors="coerce",
-            )
-            .fillna(0)
-        )
+    @staticmethod
+    def _amount(value):
+        try:
+            amount = float(value)
+            if amount < 0 or amount != amount or amount == float("inf"):
+                return 0.0
+            return amount
+        except (TypeError, ValueError):
+            return 0.0
 
-        fraud_amount = float(
-            amount[
-                pd.to_numeric(
-                    df["Fraud"],
-                    errors="coerce",
-                )
-                .fillna(0)
-                .astype(int)
-                == 1
-            ].sum()
-        )
+    @classmethod
+    def dashboard(cls) -> dict[str, Any]:
+        rows = cls._rows()
+        total = len(rows)
+        fraud_rows = [r for r in rows if cls._is_fraud(r.get("prediction"))]
+        safe_rows = [r for r in rows if cls._is_safe(r.get("prediction"))]
+        fraud_count = len(fraud_rows)
+        classified = fraud_count + len(safe_rows)
+        exposure = sum(cls._amount(r.get("amount")) for r in fraud_rows)
 
-        protected_revenue = (
-            fraud_amount * 0.60
-        )
+        customers = {
+            str(r.get("customer_id")).strip()
+            for r in rows
+            if r.get("customer_id")
+            and str(r.get("customer_id")).strip().upper()
+            not in {"UNKNOWN", "N/A", "NONE", "NULL", "CUST-000000"}
+        }
 
-        customers = (
-            int(
-                df["CustomerID"]
-                .nunique()
-            )
-            if "CustomerID" in df.columns
-            else transactions
-        )
+        rate = (fraud_count / classified * 100) if classified else 0.0
 
         return {
             "success": True,
-            "transactions": transactions,
-            "frauds": frauds,
-            "fraud_rate": round(
-                fraud_rate,
-                2,
-            ),
-            "risk_score": round(
-                fraud_rate,
-                2,
-            ),
-            "revenue_saved": round(
-                protected_revenue,
-                2,
-            ),
-            "customers": customers,
-            "fraud_percentage": round(
-                fraud_rate,
-                2,
-            ),
+            "data_source": "live_application_predictions",
+            "historical_dataset_used": False,
+            "transactions": total,
+            "frauds": fraud_count,
+            "fraud_rate": round(rate, 2),
+            "risk_score": round(rate, 2),
+            "fraud_percentage": round(rate, 2),
+            "revenue_saved": 0,
+            "fraud_exposure": round(exposure, 2),
+            "customers": len(customers),
+            "safe_predictions": len(safe_rows),
+            "pending_reviews": sum(
+                1 for r in rows
+                if str(r.get("review_status") or "").upper()
+                in {"PENDING", "PENDING_REVIEW", "UNDER_REVIEW"}
+            )
         }
 
+    @classmethod
+    def get_stats(cls):
+        return cls.dashboard()
 
-    # --------------------------------------------------------
-    # COMPATIBILITY METHOD
-    # --------------------------------------------------------
+    @classmethod
+    def district_data(cls):
+        grouped = {}
 
-    @staticmethod
-    def get_stats() -> Dict[str, Any]:
-        """
-        ChatBotService expects this method.
-        Reuse the existing dashboard calculation instead
-        of duplicating logic.
-        """
-        return FraudService.dashboard()
-
-
-    # --------------------------------------------------------
-    # DISTRICT DATA
-    # --------------------------------------------------------
-
-    @staticmethod
-    def district_data() -> List[Dict[str, Any]]:
-
-        df = FraudService.load_data()
-
-        if df.empty:
-            return []
-
-        required = [
-            "District",
-            "TransactionID",
-            "Fraud",
-        ]
-
-        for column in required:
-            if column not in df.columns:
-                raise ValueError(
-                    f"Missing dataset column: {column}"
-                )
-
-        working = df.copy()
-
-        working["District"] = (
-            working["District"]
-            .fillna("Unknown")
-            .astype(str)
-            .str.strip()
-        )
-
-        working["Fraud"] = (
-            pd.to_numeric(
-                working["Fraud"],
-                errors="coerce",
-            )
-            .fillna(0)
-        )
-
-        result = (
-            working.groupby(
-                "District",
-                dropna=False,
-            )
-            .agg(
-                transactions=(
-                    "TransactionID",
-                    "count",
-                ),
-                frauds=(
-                    "Fraud",
-                    "sum",
-                ),
-            )
-            .reset_index()
-        )
-
-        result["frauds"] = (
-            result["frauds"]
-            .astype(int)
-        )
-
-        result["transactions"] = (
-            result["transactions"]
-            .astype(int)
-        )
-
-        result["risk"] = (
-            result["frauds"]
-            /
-            result["transactions"].replace(
-                0,
-                1,
-            )
-            *
-            100
-        ).round(2)
-
-        result = result.sort_values(
-            "risk",
-            ascending=False,
-        )
-
-        records = []
-
-        for _, row in result.iterrows():
-
-            district = str(
-                row["District"]
-            )
-
-            transactions = int(
-                row["transactions"]
-            )
-
-            frauds = int(
-                row["frauds"]
-            )
-
-            risk = float(
-                row["risk"]
-            )
-
-            records.append({
+        for row in cls._rows():
+            district = str(row.get("district") or "Unknown").strip()
+            item = grouped.setdefault(district, {
                 "District": district,
                 "district": district,
-                "transactions": transactions,
-                "frauds": frauds,
-                "fraud": frauds,
-                "risk": risk,
-                "fraud_rate": risk,
+                "transactions": 0,
+                "frauds": 0,
+                "safe": 0,
+                "total_amount": 0.0
             })
 
-        return records
+            item["transactions"] += 1
+            item["total_amount"] += cls._amount(row.get("amount"))
 
+            if cls._is_fraud(row.get("prediction")):
+                item["frauds"] += 1
+            elif cls._is_safe(row.get("prediction")):
+                item["safe"] += 1
 
-    # --------------------------------------------------------
-    # TOP DISTRICTS
-    # --------------------------------------------------------
+        result = []
 
-    @staticmethod
-    def top_districts() -> List[Dict[str, Any]]:
+        for item in grouped.values():
+            classified = item["frauds"] + item["safe"]
+            rate = item["frauds"] / classified * 100 if classified else 0
+            item["risk"] = round(rate, 2)
+            item["fraud_rate"] = round(rate, 2)
+            item["total_amount"] = round(item["total_amount"], 2)
+            item["fraud"] = item["frauds"]
+            result.append(item)
 
-        rows = (
-            FraudService
-            .district_data()
+        return sorted(
+            result,
+            key=lambda x: (x["frauds"], x["risk"]),
+            reverse=True
         )
 
-        return rows[:10]
+    @classmethod
+    def top_districts(cls):
+        return cls.district_data()[:10]
 
+    @classmethod
+    def recent_alerts(cls, limit=10):
+        alerts = []
 
-    # --------------------------------------------------------
-    # RECENT ALERTS
-    # --------------------------------------------------------
+        for row in cls._rows():
+            if not cls._is_fraud(row.get("prediction")):
+                continue
 
-    @staticmethod
-    def recent_alerts(
-        limit: int = 10,
-    ) -> List[Dict[str, Any]]:
-
-        df = FraudService.load_data()
-
-        if df.empty:
-            return []
-
-        working = df.copy()
-
-        if "Fraud" not in working.columns:
-            return []
-
-        working["Fraud"] = (
-            pd.to_numeric(
-                working["Fraud"],
-                errors="coerce",
-            )
-            .fillna(0)
-        )
-
-        fraud_rows = working[
-            working["Fraud"] == 1
-        ]
-
-        if fraud_rows.empty:
-            return []
-
-        fraud_rows = fraud_rows.tail(
-            limit
-        )
-
-        records = []
-
-        for _, row in fraud_rows.iterrows():
-
-            amount = float(
-                pd.to_numeric(
-                    row.get(
-                        "Amount",
-                        0,
-                    ),
-                    errors="coerce",
-                )
-                or 0
-            )
-
-            transaction_id = row.get(
-                "TransactionID",
-                row.get(
-                    "transaction_id",
-                    row.get(
-                        "id",
-                        None,
-                    ),
-                ),
-            )
-
-            district = row.get(
-                "District",
-                "Unknown",
-            )
-
-            records.append({
-                "transaction_id":
-                    transaction_id,
-
-                "TransactionID":
-                    transaction_id,
-
-                "district":
-                    str(district),
-
-                "District":
-                    str(district),
-
-                "amount":
-                    amount,
-
-                "Amount":
-                    amount,
-
-                "type":
-                    "Fraud Detected",
-
-                "message":
-                    "Fraud Detected",
+            alerts.append({
+                "transaction_id": row.get("transaction_id"),
+                "TransactionID": row.get("transaction_id"),
+                "district": row.get("district") or "Unknown",
+                "District": row.get("district") or "Unknown",
+                "amount": cls._amount(row.get("amount")),
+                "Amount": cls._amount(row.get("amount")),
+                "prediction_id": row.get("id") or row.get("prediction_id"),
+                "fraud_probability": row.get("fraud_probability"),
+                "review_status": row.get("review_status"),
+                "type": "Model-predicted fraud",
+                "message": "Model-predicted fraud requires verification."
             })
 
-        return list(
-            reversed(records)
-        )
+            if len(alerts) >= limit:
+                break
+
+        return alerts

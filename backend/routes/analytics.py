@@ -15,12 +15,31 @@ analytics_bp = Blueprint(
 
 def load_data():
     """
-    Reuse the same dataset loader used by FraudService.
-
-    This is important because FraudService already points to
-    the actual fraud.csv used by the working fraud endpoints.
+    Analytics source: saved predictions created by this application.
+    Historical CSV is deliberately excluded from dashboard analytics.
     """
-    return FraudService.load_data()
+    import pandas as pd
+
+    rows = FraudService._rows()
+    records = []
+
+    for row in rows:
+        records.append({
+            "PaymentMethod": row.get("payment_method") or "Unknown",
+            "TransactionID": row.get("transaction_id") or row.get("id"),
+            "Fraud": 1 if FraudService._is_fraud(row.get("prediction")) else 0,
+            "Hour": row.get("hour"),
+            "District": row.get("district") or "Unknown",
+            "Amount": FraudService._amount(row.get("amount")),
+        })
+
+    return pd.DataFrame(
+        records,
+        columns=[
+            "PaymentMethod", "TransactionID", "Fraud",
+            "Hour", "District", "Amount"
+        ]
+    )
 
 
 # ============================================================
