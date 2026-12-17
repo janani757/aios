@@ -1,0 +1,155 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+.aios-shell {
+  min-height: 100vh;
+  padding: 26px;
+  color: #e8edf7;
+  background: #0b1020;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.aios-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 1500px;
+  margin: 0 auto 24px;
+}
+
+.aios-eyebrow {
+  color: #8ba4d8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.aios-header h1 {
+  margin: 7px 0;
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.aios-header p {
+  color: #9ba8c2;
+  font-size: 14px;
+}
+
+.aios-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid #263956;
+  border-radius: 999px;
+  color: #b9c8e2;
+  background: #111b30;
+  font-size: 12px;
+}
+
+.aios-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #39d98a;
+  box-shadow: 0 0 12px #39d98a88;
+}
+
+.aios-nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(130px, 1fr));
+  gap: 10px;
+  max-width: 1500px;
+  margin: 0 auto 20px;
+}
+
+.aios-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 10px;
+  border: 1px solid #25334d;
+  border-radius: 12px;
+  color: #aebbd2;
+  background: #111a2d;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aios-nav-item:hover {
+  border-color: #5675b5;
+  color: #fff;
+}
+
+.aios-nav-item.active {
+  border-color: #668df0;
+  color: #fff;
+  background: linear-gradient(135deg, #243e73, #172b50);
+}
+
+.aios-nav-icon {
+  color: #8fb0ff;
+  font-size: 18px;
+}
+
+.aios-content {
+  max-width: 1500px;
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 18px;
+  border: 1px solid #25334d;
+  border-radius: 16px;
+  background: #10192b;
+  overflow: auto;
+}
+
+.aios-realtime-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.aios-footer {
+  max-width: 1500px;
+  margin: 18px auto 0;
+  color: #72819e;
+  text-align: center;
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .aios-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .aios-shell {
+    padding: 14px;
+  }
+
+  .aios-header {
+    flex-direction: column;
+  }
+
+  .aios-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aios-nav-item {
+    justify-content: flex-start;
+  }
+
+  .aios-content {
+    padding: 10px;
+  }
+
+  .aios-realtime-grid {
+    grid-template-columns: 1fr;
+  }
+}

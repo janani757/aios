@@ -1,0 +1,12 @@
+Flask
+flask-cors
+gunicorn
+pandas
+numpy
+scikit-learn
+joblib
+geopandas
+shapely
+requests
+python-dotenv
+openai

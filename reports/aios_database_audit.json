@@ -1,0 +1,42 @@
+[
+  {
+    "database": "backend\\data\\predictions.db",
+    "exists": true,
+    "tables": {
+      "predictions": 4,
+      "prediction_records": 4,
+      "prediction_review_actions": 0,
+      "sqlite_sequence": 1,
+      "prediction_notifications": 0
+    }
+  },
+  {
+    "database": "backend\\data\\aios_auth.db",
+    "exists": true,
+    "tables": {
+      "users": 5,
+      "sqlite_sequence": 1
+    }
+  },
+  {
+    "database": "backend\\data\\aios_incidents.db",
+    "exists": true,
+    "tables": {
+      "incidents": 0
+    }
+  },
+  {
+    "database": "backend\\data\\aios_security.db",
+    "exists": true,
+    "tables": {
+      "users": 0
+    }
+  },
+  {
+    "database": "backend\\data\\incidents.db",
+    "exists": true,
+    "tables": {
+      "incidents": 0
+    }
+  }
+]

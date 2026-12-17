@@ -1,0 +1,644 @@
+{
+  "flagged_transactions": {
+    "9380": {
+      "transaction_id": 9380,
+      "status": "flagged",
+      "reason": "Critical AIOS risk",
+      "risk_score": 85.35,
+      "flagged_at": "2026-08-14T14:11:56.168401+00:00",
+      "action_id": "ACT-104A1DD8E6BD"
+    },
+    "20000": {
+      "transaction_id": 20000,
+      "status": "flagged",
+      "reason": "AIOS automatic risk action for MEDIUM transaction.",
+      "risk_score": 76.0,
+      "flagged_at": "2026-08-15T12:46:10.570021+00:00",
+      "action_id": "ACT-EBAB30C9AF53"
+    },
+    "19997": {
+      "transaction_id": 19997,
+      "status": "flagged",
+      "reason": "AIOS automatic risk action for MEDIUM transaction.",
+      "risk_score": 82.0,
+      "flagged_at": "2026-08-15T12:46:10.920890+00:00",
+      "action_id": "ACT-5F4C7A6E02C7"
+    },
+    "19994": {
+      "transaction_id": 19994,
+      "status": "flagged",
+      "reason": "AIOS automatic risk action for MEDIUM transaction.",
+      "risk_score": 69.0,
+      "flagged_at": "2026-08-15T12:46:11.485010+00:00",
+      "action_id": "ACT-D11832D28308"
+    }
+  },
+  "security_cases": {
+    "CASE-EF8EFD11A4": {
+      "case_id": "CASE-EF8EFD11A4",
+      "transaction_id": 20000,
+      "risk_score": 76.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-14T14:12:34.216319+00:00",
+      "action_id": "ACT-CC54306A4C8C"
+    },
+    "CASE-3D2A306519": {
+      "case_id": "CASE-3D2A306519",
+      "transaction_id": 19997,
+      "risk_score": 82.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-14T14:12:34.438044+00:00",
+      "action_id": "ACT-56C65FF4BE39"
+    },
+    "CASE-CD20F013F3": {
+      "case_id": "CASE-CD20F013F3",
+      "transaction_id": 19994,
+      "risk_score": 69.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-14T14:12:34.665064+00:00",
+      "action_id": "ACT-F47FC995E040"
+    },
+    "CASE-1CDE9DE13E": {
+      "case_id": "CASE-1CDE9DE13E",
+      "transaction_id": 20000,
+      "risk_score": 76.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-14T16:01:10.800382+00:00",
+      "action_id": "ACT-AD2013C89B28"
+    },
+    "CASE-C98A24176F": {
+      "case_id": "CASE-C98A24176F",
+      "transaction_id": 19997,
+      "risk_score": 82.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-14T16:01:11.062482+00:00",
+      "action_id": "ACT-AF93B8E952CC"
+    },
+    "CASE-216E8B50F3": {
+      "case_id": "CASE-216E8B50F3",
+      "transaction_id": 19994,
+      "risk_score": 69.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-14T16:01:11.341211+00:00",
+      "action_id": "ACT-235D0A9EB6BC"
+    },
+    "CASE-72CA187FAD": {
+      "case_id": "CASE-72CA187FAD",
+      "transaction_id": 20000,
+      "risk_score": 76.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-15T12:46:10.765056+00:00",
+      "action_id": "ACT-15F5FFE94FEC"
+    },
+    "CASE-97BF2F0710": {
+      "case_id": "CASE-97BF2F0710",
+      "transaction_id": 19997,
+      "risk_score": 82.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-15T12:46:11.204947+00:00",
+      "action_id": "ACT-FEA2148DD22A"
+    },
+    "CASE-4D6B7F5A22": {
+      "case_id": "CASE-4D6B7F5A22",
+      "transaction_id": 19994,
+      "risk_score": 69.0,
+      "risk_level": "MEDIUM",
+      "status": "OPEN",
+      "created_at": "2026-08-15T12:46:11.688597+00:00",
+      "action_id": "ACT-DCBC9DDFDFC2"
+    }
+  },
+  "security_notifications": [
+    {
+      "notification_id": "NOTIFY-2E9969E185",
+      "message": "AIOS detected elevated-risk transaction 20000.",
+      "severity": "MEDIUM",
+      "transaction_id": 20000,
+      "created_at": "2026-08-14T14:12:34.143509+00:00",
+      "action_id": "ACT-6A750121A15D"
+    },
+    {
+      "notification_id": "NOTIFY-E010C12766",
+      "message": "AIOS detected elevated-risk transaction 19997.",
+      "severity": "MEDIUM",
+      "transaction_id": 19997,
+      "created_at": "2026-08-14T14:12:34.360061+00:00",
+      "action_id": "ACT-A82F7EDD5D91"
+    },
+    {
+      "notification_id": "NOTIFY-8BC5677DF6",
+      "message": "AIOS detected elevated-risk transaction 19994.",
+      "severity": "MEDIUM",
+      "transaction_id": 19994,
+      "created_at": "2026-08-14T14:12:34.593077+00:00",
+      "action_id": "ACT-60CF2F66CBC2"
+    },
+    {
+      "notification_id": "NOTIFY-A700DA940D",
+      "message": "AIOS detected elevated-risk transaction 20000.",
+      "severity": "MEDIUM",
+      "transaction_id": 20000,
+      "created_at": "2026-08-14T16:01:10.715452+00:00",
+      "action_id": "ACT-190D9884473B"
+    },
+    {
+      "notification_id": "NOTIFY-F5773280F4",
+      "message": "AIOS detected elevated-risk transaction 19997.",
+      "severity": "MEDIUM",
+      "transaction_id": 19997,
+      "created_at": "2026-08-14T16:01:11.009942+00:00",
+      "action_id": "ACT-1C961C5845AE"
+    },
+    {
+      "notification_id": "NOTIFY-9A9212B845",
+      "message": "AIOS detected elevated-risk transaction 19994.",
+      "severity": "MEDIUM",
+      "transaction_id": 19994,
+      "created_at": "2026-08-14T16:01:11.216597+00:00",
+      "action_id": "ACT-4D275AD6571B"
+    },
+    {
+      "notification_id": "NOTIFY-DF5C6DAA3E",
+      "message": "AIOS detected elevated-risk transaction 20000.",
+      "severity": "MEDIUM",
+      "transaction_id": 20000,
+      "created_at": "2026-08-15T12:46:10.666347+00:00",
+      "action_id": "ACT-0328C90524F6"
+    },
+    {
+      "notification_id": "NOTIFY-759FC31F12",
+      "message": "AIOS detected elevated-risk transaction 19997.",
+      "severity": "MEDIUM",
+      "transaction_id": 19997,
+      "created_at": "2026-08-15T12:46:11.078807+00:00",
+      "action_id": "ACT-72ECAF9A2FE1"
+    },
+    {
+      "notification_id": "NOTIFY-BDDCE74382",
+      "message": "AIOS detected elevated-risk transaction 19994.",
+      "severity": "MEDIUM",
+      "transaction_id": 19994,
+      "created_at": "2026-08-15T12:46:11.574312+00:00",
+      "action_id": "ACT-5F58300E9CA3"
+    }
+  ],
+  "review_queue": {},
+  "action_history": [
+    {
+      "action_id": "ACT-104A1DD8E6BD",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 9380,
+        "risk_score": 85.35,
+        "reason": "Critical AIOS risk"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:11:56.204426+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-9AB7946F9E57",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 20000,
+        "risk_score": 76.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.112499+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-6A750121A15D",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 20000,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 20000."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.183283+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-CC54306A4C8C",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 20000,
+        "risk_score": 76.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.256300+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-3626DEB200B1",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 19997,
+        "risk_score": 82.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.325954+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-A82F7EDD5D91",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 19997,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 19997."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.399333+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-56C65FF4BE39",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 19997,
+        "risk_score": 82.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.481214+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-C448E29B92A3",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 19994,
+        "risk_score": 69.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.549059+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-60CF2F66CBC2",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 19994,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 19994."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.627072+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-F47FC995E040",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 19994,
+        "risk_score": 69.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T14:12:34.707756+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-2A399F91466E",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 20000,
+        "risk_score": 76.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:10.679896+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-190D9884473B",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 20000,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 20000."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:10.753454+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-AD2013C89B28",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 20000,
+        "risk_score": 76.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:10.838616+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-23A85A6987BE",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 19997,
+        "risk_score": 82.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:10.973942+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-1C961C5845AE",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 19997,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 19997."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:11.034469+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-AF93B8E952CC",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 19997,
+        "risk_score": 82.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:11.093534+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-A04BE7888A40",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 19994,
+        "risk_score": 69.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:11.174536+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-4D275AD6571B",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 19994,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 19994."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:11.276752+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-235D0A9EB6BC",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 19994,
+        "risk_score": 69.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-14T16:01:11.402278+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-EBAB30C9AF53",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 20000,
+        "risk_score": 76.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:10.619320+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-0328C90524F6",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 20000,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 20000."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:10.718443+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-15F5FFE94FEC",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 20000,
+        "risk_score": 76.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:10.835895+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-5F4C7A6E02C7",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 19997,
+        "risk_score": 82.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:11.006216+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-72ECAF9A2FE1",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 19997,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 19997."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:11.154734+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-FEA2148DD22A",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 19997,
+        "risk_score": 82.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:11.245536+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    },
+    {
+      "action_id": "ACT-D11832D28308",
+      "action": "flag_transaction",
+      "payload": {
+        "transaction_id": 19994,
+        "risk_score": 69.0,
+        "reason": "AIOS automatic risk action for MEDIUM transaction."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:11.526721+00:00",
+      "verification": {
+        "verified": true,
+        "check": "flagged_transactions"
+      }
+    },
+    {
+      "action_id": "ACT-5F58300E9CA3",
+      "action": "notify_security",
+      "payload": {
+        "transaction_id": 19994,
+        "severity": "MEDIUM",
+        "message": "AIOS detected elevated-risk transaction 19994."
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:11.627525+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_notifications"
+      }
+    },
+    {
+      "action_id": "ACT-DCBC9DDFDFC2",
+      "action": "create_security_case",
+      "payload": {
+        "transaction_id": 19994,
+        "risk_score": 69.0,
+        "risk_level": "MEDIUM"
+      },
+      "attempts": 1,
+      "status": "verified",
+      "executed_at": "2026-08-15T12:46:11.755075+00:00",
+      "verification": {
+        "verified": true,
+        "check": "security_cases"
+      }
+    }
+  ]
+}

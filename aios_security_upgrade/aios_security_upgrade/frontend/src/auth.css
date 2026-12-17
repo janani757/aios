@@ -1,0 +1,28 @@
+.auth-shell{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(circle at 12% 18%,rgba(99,102,241,.22),transparent 30%),radial-gradient(circle at 85% 12%,rgba(6,182,212,.2),transparent 28%),linear-gradient(135deg,#eef2ff 0%,#f8fbff 48%,#ecfeff 100%);display:flex;align-items:center;justify-content:center;padding:30px}
+.auth-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(99,102,241,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.06) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent)}
+.auth-orb{position:absolute;border-radius:50%;filter:blur(6px);animation:authFloat 9s ease-in-out infinite}
+.orb-one{width:250px;height:250px;top:8%;left:-70px;background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(59,130,246,.06))}
+.orb-two{width:340px;height:340px;right:-110px;bottom:-80px;background:linear-gradient(135deg,rgba(6,182,212,.2),rgba(236,72,153,.08));animation-delay:-3s}
+.auth-content{position:relative;z-index:2;width:min(1180px,100%)}
+.auth-brand{display:flex;align-items:center;gap:14px;color:#172033;margin-bottom:28px;animation:authReveal .8s ease both}
+.auth-logo{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;color:#fff;font-weight:900;background:linear-gradient(135deg,#4f46e5,#2563eb,#06b6d4);box-shadow:0 18px 38px rgba(79,70,229,.25)}
+.auth-brand span{font-size:10px;font-weight:900;letter-spacing:2px;color:#6366f1}
+.auth-brand h1{margin:3px 0 0;font-size:24px}
+.auth-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+.auth-hero{padding:18px 10px;animation:authReveal .9s .1s ease both}
+.hero-badge{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(99,102,241,.15);color:#4f46e5;font-size:9px;font-weight:900;letter-spacing:1px}
+.auth-hero h2{font-size:76px;line-height:.92;letter-spacing:-4px;margin:24px 0;color:#172033}
+.auth-hero h2 em{font-style:normal;background:linear-gradient(90deg,#4f46e5,#2563eb,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-hero p{max-width:620px;color:#667085;font-size:15px;line-height:1.7}
+.auth-pipeline{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:#4f46e5;font-size:10px;font-weight:900;letter-spacing:1px}
+.auth-pipeline i{font-style:normal;color:#94a3b8}
+.auth-card{padding:28px;border-radius:28px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 70px rgba(37,99,235,.13);backdrop-filter:blur(18px);animation:authReveal .9s .2s ease both}
+.auth-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:#8189a0;font-size:9px;font-weight:900;letter-spacing:1px}.auth-card-top strong{color:#4f46e5;font-size:12px}
+.auth-card h3{margin:0;color:#172033;font-size:25px}.auth-card p{margin:8px 0 22px;color:#7a8495;font-size:11px;line-height:1.5}
+.auth-card label{display:block;margin-bottom:14px}.auth-card label span{display:block;margin-bottom:7px;color:#697386;font-size:8px;font-weight:900;letter-spacing:1px}.auth-card input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #dce3f0;border-radius:12px;background:#fff;outline:none;color:#172033}.auth-card input:focus{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.09)}
+.auth-submit{width:100%;margin-top:8px;padding:14px;border:0;border-radius:13px;color:#fff;font-weight:900;letter-spacing:.4px;cursor:pointer;background:linear-gradient(135deg,#4f46e5,#2563eb,#0891b2);box-shadow:0 12px 25px rgba(37,99,235,.2);transition:transform .18s ease}.auth-submit:hover{transform:translateY(-2px)}.auth-submit:disabled{opacity:.6;cursor:not-allowed}
+.auth-switch{width:100%;margin-top:14px;padding:10px;border:0;background:transparent;color:#4f46e5;font-size:10px;font-weight:800;cursor:pointer}
+.auth-message{margin:10px 0;padding:10px 12px;border-radius:10px;background:#eef2ff;color:#4338ca;font-size:9px;line-height:1.5}
+@keyframes authFloat{50%{transform:translate3d(0,22px,0) scale(1.05)}}@keyframes authReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.auth-layout{grid-template-columns:1fr}.auth-hero h2{font-size:54px}.auth-card{max-width:620px}}
+@media(max-width:600px){.auth-shell{padding:18px}.auth-hero h2{font-size:42px;letter-spacing:-2px}.auth-brand h1{font-size:18px}}

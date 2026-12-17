@@ -1,0 +1,1101 @@
+{
+  "backend_routes": [
+    {
+      "file": "backend\\app.py",
+      "line": 391,
+      "code": "@app.route(\"/health\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\app.py",
+      "line": 409,
+      "code": "@app.route(\"/\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\app.py",
+      "line": 431,
+      "code": "@app.route(\"/api/system/info\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\app.py",
+      "line": 478,
+      "code": "@app.route(\"/api/system/routes\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\actions.py",
+      "line": 24,
+      "code": "@actions_bp.route("
+    },
+    {
+      "file": "backend\\routes\\actions.py",
+      "line": 52,
+      "code": "@actions_bp.route("
+    },
+    {
+      "file": "backend\\routes\\actions.py",
+      "line": 73,
+      "code": "@actions_bp.route("
+    },
+    {
+      "file": "backend\\routes\\aios.py",
+      "line": 1293,
+      "code": "@aios_bp.route("
+    },
+    {
+      "file": "backend\\routes\\aios.py",
+      "line": 1906,
+      "code": "@aios_bp.route("
+    },
+    {
+      "file": "backend\\routes\\analytics.py",
+      "line": 30,
+      "code": "@analytics_bp.route("
+    },
+    {
+      "file": "backend\\routes\\analytics.py",
+      "line": 116,
+      "code": "@analytics_bp.route("
+    },
+    {
+      "file": "backend\\routes\\analytics.py",
+      "line": 197,
+      "code": "@analytics_bp.route("
+    },
+    {
+      "file": "backend\\routes\\analytics.py",
+      "line": 433,
+      "code": "@analytics_bp.route("
+    },
+    {
+      "file": "backend\\routes\\auth.py",
+      "line": 14,
+      "code": "@auth_bp.post(\"/api/auth/register\")"
+    },
+    {
+      "file": "backend\\routes\\auth.py",
+      "line": 47,
+      "code": "@auth_bp.post(\"/api/auth/login\")"
+    },
+    {
+      "file": "backend\\routes\\auth.py",
+      "line": 72,
+      "code": "@auth_bp.get(\"/api/auth/me\")"
+    },
+    {
+      "file": "backend\\routes\\auth.py",
+      "line": 88,
+      "code": "@auth_bp.post(\"/api/auth/logout\")"
+    },
+    {
+      "file": "backend\\routes\\business_impact.py",
+      "line": 24,
+      "code": "@business_impact_bp.route("
+    },
+    {
+      "file": "backend\\routes\\business_impact.py",
+      "line": 52,
+      "code": "@business_impact_bp.route("
+    },
+    {
+      "file": "backend\\routes\\chatbot.py",
+      "line": 12,
+      "code": "@chat_bp.route("
+    },
+    {
+      "file": "backend\\routes\\customer_risk.py",
+      "line": 28,
+      "code": "@customer_risk_bp.route("
+    },
+    {
+      "file": "backend\\routes\\customer_risk.py",
+      "line": 65,
+      "code": "@customer_risk_bp.route("
+    },
+    {
+      "file": "backend\\routes\\customer_risk.py",
+      "line": 102,
+      "code": "@customer_risk_bp.route("
+    },
+    {
+      "file": "backend\\routes\\dashboard.py",
+      "line": 9,
+      "code": "@dashboard_bp.route(\"/api/dashboard\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\fraud.py",
+      "line": 22,
+      "code": "@fraud_bp.route("
+    },
+    {
+      "file": "backend\\routes\\fraud.py",
+      "line": 48,
+      "code": "@fraud_bp.route("
+    },
+    {
+      "file": "backend\\routes\\fraud.py",
+      "line": 74,
+      "code": "@fraud_bp.route("
+    },
+    {
+      "file": "backend\\routes\\fraud.py",
+      "line": 100,
+      "code": "@fraud_bp.route("
+    },
+    {
+      "file": "backend\\routes\\fraud.py",
+      "line": 126,
+      "code": "@fraud_bp.route("
+    },
+    {
+      "file": "backend\\routes\\fraud_intelligence.py",
+      "line": 24,
+      "code": "@fraud_intelligence_bp.route("
+    },
+    {
+      "file": "backend\\routes\\fraud_intelligence.py",
+      "line": 52,
+      "code": "@fraud_intelligence_bp.route("
+    },
+    {
+      "file": "backend\\routes\\fraud_intelligence.py",
+      "line": 80,
+      "code": "@fraud_intelligence_bp.route("
+    },
+    {
+      "file": "backend\\routes\\governance.py",
+      "line": 24,
+      "code": "@governance_bp.route("
+    },
+    {
+      "file": "backend\\routes\\governance.py",
+      "line": 56,
+      "code": "@governance_bp.route("
+    },
+    {
+      "file": "backend\\routes\\governance.py",
+      "line": 81,
+      "code": "@governance_bp.route("
+    },
+    {
+      "file": "backend\\routes\\governance.py",
+      "line": 112,
+      "code": "@governance_bp.route("
+    },
+    {
+      "file": "backend\\routes\\governance.py",
+      "line": 145,
+      "code": "@governance_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incident.py",
+      "line": 28,
+      "code": "@incident_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incident.py",
+      "line": 59,
+      "code": "@incident_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incident.py",
+      "line": 86,
+      "code": "@incident_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incident.py",
+      "line": 127,
+      "code": "@incident_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incident.py",
+      "line": 166,
+      "code": "@incident_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incident.py",
+      "line": 205,
+      "code": "@incident_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incident.py",
+      "line": 244,
+      "code": "@incident_bp.route("
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 10,
+      "code": "@incidents_bp.get(\"/api/incidents\")"
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 18,
+      "code": "@incidents_bp.post(\"/api/incidents\")"
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 28,
+      "code": "@incidents_bp.get(\"/api/incidents/<incident_id>\")"
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 36,
+      "code": "@incidents_bp.post(\"/api/incidents/<incident_id>/investigate\")"
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 51,
+      "code": "@incidents_bp.post(\"/api/incidents/<incident_id>/finance\")"
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 66,
+      "code": "@incidents_bp.post(\"/api/incidents/<incident_id>/operations\")"
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 81,
+      "code": "@incidents_bp.post(\"/api/incidents/<incident_id>/mitigate\")"
+    },
+    {
+      "file": "backend\\routes\\incidents.py",
+      "line": 97,
+      "code": "@incidents_bp.post(\"/api/incidents/<incident_id>/verify\")"
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 65,
+      "code": "@live_insights_bp.route("
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 105,
+      "code": "@live_insights_bp.route("
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 183,
+      "code": "@live_insights_bp.route("
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 208,
+      "code": "@live_insights_bp.route("
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 249,
+      "code": "@live_insights_bp.route(\"/integrated/summary\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 257,
+      "code": "@live_insights_bp.route(\"/integrated/districts\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 266,
+      "code": "@live_insights_bp.route(\"/integrated/customers\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 275,
+      "code": "@live_insights_bp.route(\"/integrated/alerts\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 288,
+      "code": "@live_insights_bp.route(\"/integrated/history\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 328,
+      "code": "@live_insights_bp.route(\"/integrated/notifications\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\live_insights.py",
+      "line": 339,
+      "code": "@live_insights_bp.route(\"/integrated/incidents\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\map.py",
+      "line": 73,
+      "code": "@map_bp.route(\"/api/map\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\map_access.py",
+      "line": 33,
+      "code": "@map_access_bp.route("
+    },
+    {
+      "file": "backend\\routes\\map_access.py",
+      "line": 61,
+      "code": "@map_access_bp.route("
+    },
+    {
+      "file": "backend\\routes\\map_access.py",
+      "line": 123,
+      "code": "@map_access_bp.route("
+    },
+    {
+      "file": "backend\\routes\\map_access.py",
+      "line": 166,
+      "code": "@map_access_bp.route("
+    },
+    {
+      "file": "backend\\routes\\notification.py",
+      "line": 12,
+      "code": "@notification_bp.route("
+    },
+    {
+      "file": "backend\\routes\\predict.py",
+      "line": 162,
+      "code": "@predict_bp.route(\"/api/predict\", methods=[\"POST\"])"
+    },
+    {
+      "file": "backend\\routes\\predict.py",
+      "line": 314,
+      "code": "@predict_bp.route(\"/api/predictions\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\predict.py",
+      "line": 348,
+      "code": "@predict_bp.route(\"/api/predictions/analytics/district\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\predict.py",
+      "line": 399,
+      "code": "@predict_bp.route(\"/api/predictions/analytics/summary\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\predict.py",
+      "line": 440,
+      "code": "@predict_bp.route(\"/api/predictions/<prediction_id>/review\", methods=[\"POST\"])"
+    },
+    {
+      "file": "backend\\routes\\predict.py",
+      "line": 485,
+      "code": "@predict_bp.route(\"/api/predictions/districts/overview\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\predict.py",
+      "line": 490,
+      "code": "@predict_bp.route(\"/api/realtime/prediction-status\", methods=[\"GET\"])"
+    },
+    {
+      "file": "backend\\routes\\realtime.py",
+      "line": 21,
+      "code": "@realtime_bp.route("
+    },
+    {
+      "file": "backend\\routes\\realtime.py",
+      "line": 47,
+      "code": "@realtime_bp.route("
+    },
+    {
+      "file": "backend\\routes\\realtime.py",
+      "line": 74,
+      "code": "@realtime_bp.route("
+    },
+    {
+      "file": "backend\\routes\\realtime.py",
+      "line": 116,
+      "code": "@realtime_bp.route("
+    },
+    {
+      "file": "backend\\routes\\risk.py",
+      "line": 28,
+      "code": "@risk_bp.route("
+    },
+    {
+      "file": "backend\\routes\\soc.py",
+      "line": 12,
+      "code": "@soc_bp.route("
+    }
+  ],
+  "blueprint_registrations": [
+    {
+      "file": "backend\\app.py",
+      "line": 100,
+      "code": "app.register_blueprint(blueprint)"
+    }
+  ],
+  "frontend_components": [
+    "frontend\\src\\AIOSIntegratedDashboard.jsx",
+    "frontend\\src\\App.js",
+    "frontend\\src\\App.test.js",
+    "frontend\\src\\index.js",
+    "frontend\\src\\main.jsx",
+    "frontend\\src\\reportWebVitals.js",
+    "frontend\\src\\setupTests.js",
+    "frontend\\src\\soc.jsx",
+    "frontend\\src\\components\\AIInsights.jsx",
+    "frontend\\src\\components\\AIMap.jsx",
+    "frontend\\src\\components\\AIOSPanel.jsx",
+    "frontend\\src\\components\\AlertPanel.jsx",
+    "frontend\\src\\components\\analyticschart.jsx",
+    "frontend\\src\\components\\AnimatedNumber.jsx",
+    "frontend\\src\\components\\Anomalydetection.jsx",
+    "frontend\\src\\components\\Authscreen.jsx",
+    "frontend\\src\\components\\Autonomypanel.jsx",
+    "frontend\\src\\components\\Businessimpact.jsx",
+    "frontend\\src\\components\\chatbot.jsx",
+    "frontend\\src\\components\\Clock.jsx",
+    "frontend\\src\\components\\customerrisk.jsx",
+    "frontend\\src\\components\\dashboard.jsx",
+    "frontend\\src\\components\\Enterprisecopilot.jsx",
+    "frontend\\src\\components\\Executiveintelligence.jsx",
+    "frontend\\src\\components\\Footer.jsx",
+    "frontend\\src\\components\\FraudChart.jsx",
+    "frontend\\src\\components\\Fraudintelligence.jsx",
+    "frontend\\src\\components\\Governancepanel.jsx",
+    "frontend\\src\\components\\Header.jsx",
+    "frontend\\src\\components\\Incidentpanel.jsx",
+    "frontend\\src\\components\\KPI.jsx",
+    "frontend\\src\\components\\kpicards.jsx",
+    "frontend\\src\\components\\LivePredictionInsight.jsx",
+    "frontend\\src\\components\\Notification.jsx",
+    "frontend\\src\\components\\Notificationpanel.jsx",
+    "frontend\\src\\components\\predictionform.jsx",
+    "frontend\\src\\components\\realtimecard.jsx",
+    "frontend\\src\\components\\SalesChart.jsx",
+    "frontend\\src\\components\\Sidebar.jsx",
+    "frontend\\src\\components\\SOCPanel.jsx",
+    "frontend\\src\\components\\tamilnadugeomap.jsx",
+    "frontend\\src\\components\\tamilnaduheatmap.jsx",
+    "frontend\\src\\components\\TNMap.jsx",
+    "frontend\\src\\components\\Topbar.jsx",
+    "frontend\\src\\components\\Transactioninvestigation.jsx",
+    "frontend\\src\\components\\TypingIndicator.jsx",
+    "frontend\\src\\components_backup\\AIInsights.jsx",
+    "frontend\\src\\components_backup\\AIMap.jsx",
+    "frontend\\src\\components_backup\\AIOSPanel.jsx",
+    "frontend\\src\\components_backup\\AlertPanel.jsx",
+    "frontend\\src\\components_backup\\analyticschart.jsx",
+    "frontend\\src\\components_backup\\AnimatedNumber.jsx",
+    "frontend\\src\\components_backup\\Anomalydetection.jsx",
+    "frontend\\src\\components_backup\\Authscreen.jsx",
+    "frontend\\src\\components_backup\\Autonomypanel.jsx",
+    "frontend\\src\\components_backup\\Businessimpact.jsx",
+    "frontend\\src\\components_backup\\chatbot.jsx",
+    "frontend\\src\\components_backup\\Clock.jsx",
+    "frontend\\src\\components_backup\\customerrisk.jsx",
+    "frontend\\src\\components_backup\\dashboard.jsx",
+    "frontend\\src\\components_backup\\Enterprisecopilot.jsx",
+    "frontend\\src\\components_backup\\Executiveintelligence.jsx",
+    "frontend\\src\\components_backup\\Footer.jsx",
+    "frontend\\src\\components_backup\\FraudChart.jsx",
+    "frontend\\src\\components_backup\\Fraudintelligence.jsx",
+    "frontend\\src\\components_backup\\Governancepanel.jsx",
+    "frontend\\src\\components_backup\\Header.jsx",
+    "frontend\\src\\components_backup\\Incidentpanel.jsx",
+    "frontend\\src\\components_backup\\KPI.jsx",
+    "frontend\\src\\components_backup\\kpicards.jsx",
+    "frontend\\src\\components_backup\\Notification.jsx",
+    "frontend\\src\\components_backup\\Notificationpanel.jsx",
+    "frontend\\src\\components_backup\\predictionform.jsx",
+    "frontend\\src\\components_backup\\realtimecard.jsx",
+    "frontend\\src\\components_backup\\SalesChart.jsx",
+    "frontend\\src\\components_backup\\Sidebar.jsx",
+    "frontend\\src\\components_backup\\SOCPanel.jsx",
+    "frontend\\src\\components_backup\\tamilnadugeomap.jsx",
+    "frontend\\src\\components_backup\\tamilnaduheatmap.jsx",
+    "frontend\\src\\components_backup\\TNMap.jsx",
+    "frontend\\src\\components_backup\\Topbar.jsx",
+    "frontend\\src\\components_backup\\Transactioninvestigation.jsx",
+    "frontend\\src\\components_backup\\TypingIndicator.jsx",
+    "frontend\\src\\pages\\dashboard.jsx",
+    "frontend\\src\\services\\aiosIntegratedClient.js",
+    "frontend\\src\\services\\api.backup.js",
+    "frontend\\src\\services\\api.js",
+    "frontend\\src\\services\\api_backup.js",
+    "frontend\\src\\services\\predictionIntegration.js",
+    "frontend\\src\\services\\socket.js"
+  ],
+  "api_calls": [
+    {
+      "file": "frontend\\src\\App.js",
+      "matches": [
+        "getCurrentUser,",
+        "getStoredToken,",
+        "const token = getStoredToken();",
+        "const response = await getCurrentUser();",
+        "const element = document.getElementById("
+      ]
+    },
+    {
+      "file": "frontend\\src\\App.test.js",
+      "matches": [
+        "const linkElement = screen.getByText(/learn react/i);"
+      ]
+    },
+    {
+      "file": "frontend\\src\\index.js",
+      "matches": [
+        "const root = ReactDOM.createRoot(document.getElementById('root'));"
+      ]
+    },
+    {
+      "file": "frontend\\src\\main.jsx",
+      "matches": [
+        "document.getElementById(\"root\")"
+      ]
+    },
+    {
+      "file": "frontend\\src\\reportWebVitals.js",
+      "matches": [
+        "import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {",
+        "getCLS(onPerfEntry);",
+        "getFID(onPerfEntry);",
+        "getFCP(onPerfEntry);",
+        "getLCP(onPerfEntry);",
+        "getTTFB(onPerfEntry);"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\AIMap.jsx",
+      "matches": [
+        "import { getMap } from \"../services/api\";",
+        "function getDistrictName(properties = {}) {",
+        "function getRisk(value) {",
+        "function getRiskColor(level) {",
+        "function getRiskFill(level) {",
+        "const bounds = layer.getBounds();",
+        "await fetch(",
+        "await getMap();",
+        "getDistrictName(",
+        "getRisk(risk);",
+        "getRiskColor(level),",
+        "getRiskFill(level),",
+        "getDistrictName(",
+        "getRisk(risk);",
+        "getRisk(risk);",
+        "`4px solid ${getRiskColor(level)}`,",
+        "getRiskColor(",
+        "`aios-risk-${getRisk(",
+        "getRisk(",
+        "getRiskColor(",
+        "getRisk("
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\analyticschart.jsx",
+      "matches": [
+        "getDistrictAnalytics,",
+        "await getDistrictAnalytics();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Anomalydetection.jsx",
+      "matches": [
+        "getFraudAnomalies,",
+        "await getFraudAnomalies();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Autonomypanel.jsx",
+      "matches": [
+        "getActionState,",
+        "getActionHistory,",
+        "getGovernanceAudit,",
+        "getGovernanceApprovals,",
+        "getActionState(),",
+        "getActionHistory(30),",
+        "getGovernanceAudit(30),",
+        "getGovernanceApprovals(),"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Businessimpact.jsx",
+      "matches": [
+        "getBusinessImpact,",
+        "await getBusinessImpact();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\customerrisk.jsx",
+      "matches": [
+        "getCustomerRiskSummary,",
+        "getTopCustomerRisks",
+        "getCustomerRiskSummary(),",
+        "getTopCustomerRisks(8)"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\dashboard.jsx",
+      "matches": [
+        "getDashboard,",
+        "getSalesChart,",
+        "getFraudChart,",
+        "getDistrictSales,",
+        "getAISummary,",
+        "getSOC",
+        "getDashboard(),",
+        "getSalesChart(),",
+        "getFraudChart(),",
+        "getDistrictSales(),",
+        "getAISummary(),",
+        "getSOC()"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Enterprisecopilot.jsx",
+      "matches": [
+        "getRealtime,",
+        "getFraudStats,",
+        "getFraudIntelligence,",
+        "getCustomerRiskSummary,",
+        "getBusinessImpact,",
+        "getDistrictAnalytics,",
+        "getFraudAnomalies,",
+        "getCurrentRisk,",
+        "getRealtime(),",
+        "getFraudStats(),",
+        "getBusinessImpact(),",
+        "await getDistrictAnalytics();",
+        "getFraudAnomalies(),",
+        "getDistrictAnalytics(),",
+        "await getFraudIntelligence();",
+        "await getCustomerRiskSummary();",
+        "getCurrentRisk(),",
+        "getBusinessImpact(),",
+        "getFraudIntelligence(),"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Executiveintelligence.jsx",
+      "matches": [
+        "getExecutiveIntelligence",
+        "await getExecutiveIntelligence();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Fraudintelligence.jsx",
+      "matches": [
+        "getFraudIntelligence",
+        "const res = await getFraudIntelligence();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Governancepanel.jsx",
+      "matches": [
+        "getGovernanceAudit,",
+        "getGovernanceSummary,",
+        "getGovernanceApprovals,",
+        "getActionHistory,",
+        "getGovernanceSummary(),",
+        "getGovernanceAudit(50),",
+        "getActionHistory(50),",
+        "getGovernanceApprovals()",
+        ").getTime();",
+        ").getTime();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Incidentpanel.jsx",
+      "matches": [
+        "getIncidents,",
+        "getIncident,",
+        "await getIncidents();",
+        "await getIncident("
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\kpicards.jsx",
+      "matches": [
+        "import { getDashboard } from \"../services/api\";",
+        "const res = await getDashboard();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Notificationpanel.jsx",
+      "matches": [
+        "import { getNotifications } from \"../services/api\";",
+        "const res = await getNotifications();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\predictionform.jsx",
+      "matches": [
+        "getTransaction,",
+        "const response = await getTransaction(transactionId.trim());"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\realtimecard.jsx",
+      "matches": [
+        "getAIOSRealtime",
+        "const res = await getAIOSRealtime();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\TNMap.jsx",
+      "matches": [
+        "fetch(tamilnaduUrl)",
+        "function getRisk(name) {",
+        "const district = getRisk(",
+        "const district = getRisk("
+      ]
+    },
+    {
+      "file": "frontend\\src\\components\\Transactioninvestigation.jsx",
+      "matches": [
+        "getTransaction,",
+        "function getRiskLevel(score) {",
+        "await getTransaction(id);",
+        "getRiskLevel(",
+        "? getRiskLevel(score)"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\AIMap.jsx",
+      "matches": [
+        "import { getMap } from \"../services/api\";",
+        "function getDistrictName(properties = {}) {",
+        "function getRisk(value) {",
+        "function getRiskColor(level) {",
+        "function getRiskFill(level) {",
+        "const bounds = layer.getBounds();",
+        "await fetch(",
+        "await getMap();",
+        "getDistrictName(",
+        "getRisk(risk);",
+        "getRiskColor(level),",
+        "getRiskFill(level),",
+        "getDistrictName(",
+        "getRisk(risk);",
+        "getRisk(risk);",
+        "`4px solid ${getRiskColor(level)}`,",
+        "getRiskColor(",
+        "`aios-risk-${getRisk(",
+        "getRisk(",
+        "getRiskColor(",
+        "getRisk("
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\analyticschart.jsx",
+      "matches": [
+        "getDistrictAnalytics,",
+        "await getDistrictAnalytics();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Anomalydetection.jsx",
+      "matches": [
+        "getFraudAnomalies,",
+        "await getFraudAnomalies();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Autonomypanel.jsx",
+      "matches": [
+        "getActionState,",
+        "getActionHistory,",
+        "getGovernanceAudit,",
+        "getGovernanceApprovals,",
+        "getActionState(),",
+        "getActionHistory(30),",
+        "getGovernanceAudit(30),",
+        "getGovernanceApprovals(),"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Businessimpact.jsx",
+      "matches": [
+        "getBusinessImpact,",
+        "await getBusinessImpact();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\customerrisk.jsx",
+      "matches": [
+        "getCustomerRiskSummary,",
+        "getTopCustomerRisks",
+        "getCustomerRiskSummary(),",
+        "getTopCustomerRisks(8)"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\dashboard.jsx",
+      "matches": [
+        "getDashboard,",
+        "getSalesChart,",
+        "getFraudChart,",
+        "getDistrictSales,",
+        "getAISummary,",
+        "getSOC",
+        "getDashboard(),",
+        "getSalesChart(),",
+        "getFraudChart(),",
+        "getDistrictSales(),",
+        "getAISummary(),",
+        "getSOC()"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Enterprisecopilot.jsx",
+      "matches": [
+        "getRealtime,",
+        "getFraudStats,",
+        "getFraudIntelligence,",
+        "getCustomerRiskSummary,",
+        "getBusinessImpact,",
+        "getDistrictAnalytics,",
+        "getFraudAnomalies,",
+        "getCurrentRisk,",
+        "getRealtime(),",
+        "getFraudStats(),",
+        "getBusinessImpact(),",
+        "await getDistrictAnalytics();",
+        "getFraudAnomalies(),",
+        "getDistrictAnalytics(),",
+        "await getFraudIntelligence();",
+        "await getCustomerRiskSummary();",
+        "getCurrentRisk(),",
+        "getBusinessImpact(),",
+        "getFraudIntelligence(),"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Executiveintelligence.jsx",
+      "matches": [
+        "getExecutiveIntelligence",
+        "await getExecutiveIntelligence();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Fraudintelligence.jsx",
+      "matches": [
+        "getFraudIntelligence",
+        "const res = await getFraudIntelligence();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Governancepanel.jsx",
+      "matches": [
+        "getGovernanceAudit,",
+        "getGovernanceSummary,",
+        "getGovernanceApprovals,",
+        "getActionHistory,",
+        "getGovernanceSummary(),",
+        "getGovernanceAudit(50),",
+        "getActionHistory(50),",
+        "getGovernanceApprovals()",
+        ").getTime();",
+        ").getTime();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Incidentpanel.jsx",
+      "matches": [
+        "getIncidents,",
+        "getIncident,",
+        "await getIncidents();",
+        "await getIncident("
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\kpicards.jsx",
+      "matches": [
+        "import { getDashboard } from \"../services/api\";",
+        "const res = await getDashboard();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Notificationpanel.jsx",
+      "matches": [
+        "import { getNotifications } from \"../services/api\";",
+        "const res = await getNotifications();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\predictionform.jsx",
+      "matches": [
+        "getTransaction,",
+        "getPredictionHistory,",
+        "getTransactions,",
+        "getPredictionDistrictAnalytics,",
+        "getPredictionHistory(),",
+        "getTransactions({ limit: 10 }),",
+        "getPredictionDistrictAnalytics()",
+        "const response = await getTransaction(transactionId);",
+        "const response = await getTransactions({"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\realtimecard.jsx",
+      "matches": [
+        "getAIOSRealtime",
+        "const res = await getAIOSRealtime();"
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\TNMap.jsx",
+      "matches": [
+        "fetch(tamilnaduUrl)",
+        "function getRisk(name) {",
+        "const district = getRisk(",
+        "const district = getRisk("
+      ]
+    },
+    {
+      "file": "frontend\\src\\components_backup\\Transactioninvestigation.jsx",
+      "matches": [
+        "getTransaction,",
+        "function getRiskLevel(score) {",
+        "await getTransaction(id);",
+        "getRiskLevel(",
+        "? getRiskLevel(score)"
+      ]
+    },
+    {
+      "file": "frontend\\src\\pages\\dashboard.jsx",
+      "matches": [
+        "api.get(\"/dashboard\"),",
+        "api.get(\"/sales-chart\"),",
+        "api.get(\"/fraud-chart\"),",
+        "api.get(\"/district-sales\"),",
+        "api.get(\"/ai-summary\"),"
+      ]
+    },
+    {
+      "file": "frontend\\src\\services\\aiosIntegratedClient.js",
+      "matches": [
+        "\ufeffimport axios from \"axios\";",
+        "const client = axios.create({",
+        "const value = localStorage.getItem(key);"
+      ]
+    },
+    {
+      "file": "frontend\\src\\services\\api.backup.js",
+      "matches": [
+        "import axios from \"axios\";",
+        "const API = axios.create({",
+        "export const getStoredToken = () =>",
+        "localStorage.getItem(",
+        "export const getStoredCSRF = () =>",
+        "localStorage.getItem(",
+        "getStoredToken();",
+        "getStoredCSRF();",
+        "export const getCurrentUser = () =>",
+        "export const getSystemInfo = () =>",
+        "export const getSystemRoutes = () =>",
+        "export const getHealth = () =>",
+        "export const getDashboard = () =>",
+        "export const getFraud = () =>",
+        "export const getFraudStats = () =>",
+        "export const getTopDistricts = () =>",
+        "export const getRecentAlerts = () =>",
+        "export const getMap = () =>",
+        "export const getMapData = () =>",
+        "export const getHeatMap = () =>",
+        "export const getSecureMapData = () =>",
+        "export const getMapAccessStatus =",
+        "export const getAnalytics = () =>",
+        "export const getDistrictAnalytics =",
+        "export const getDistrictAnalyticsLegacy ="
+      ]
+    },
+    {
+      "file": "frontend\\src\\services\\api.js",
+      "matches": [
+        "\ufeffimport axios from \"axios\";",
+        "const API = axios.create({",
+        "export const getStoredToken = () => localStorage.getItem(TOKEN_KEY);",
+        "export const getStoredCSRF = () => localStorage.getItem(CSRF_KEY);",
+        "const token = getStoredToken();",
+        "const csrf = getStoredCSRF();",
+        "export const getCurrentUser = () => API.get(\"/api/auth/me\");",
+        "export const getProfile = () => API.get(\"/api/auth/profile\");",
+        "export const getDashboard = () => API.get(\"/api/dashboard\");",
+        "export const getDashboardStats = () => API.get(\"/api/fraud/stats\");",
+        "export const getFraud = () => API.get(\"/api/fraud\");",
+        "export const getFraudData = () => API.get(\"/api/fraud\");",
+        "export const getFraudStats = () => API.get(\"/api/fraud/stats\");",
+        "export const getTopDistricts = () => API.get(\"/api/fraud/top\");",
+        "export const getRecentAlerts = () => API.get(\"/api/fraud/recent\");",
+        "export const getFraudChart = () => API.get(\"/api/fraud-chart\");",
+        "export const getAISummary = () => API.get(\"/api/ai-summary\");",
+        "export const getMap = () => API.get(\"/api/map\");",
+        "export const getMapData = () => API.get(\"/api/map\");",
+        "export const getHeatMap = () => API.get(\"/api/map/heatmap\");",
+        "export const getSecureMapData = () => API.get(\"/api/map/secure\");",
+        "export const getMapAccessStatus = () => API.get(\"/api/map-access/status\");",
+        "export const getAnalytics = () => API.get(\"/api/analytics\");",
+        "export const getDistrictAnalytics = () => API.get(\"/api/analytics/district\");",
+        "export const getPaymentAnalytics = () => API.get(\"/api/analytics/payment\");"
+      ]
+    },
+    {
+      "file": "frontend\\src\\services\\api_backup.js",
+      "matches": [
+        "\ufeffimport axios from \"axios\";",
+        "const API = axios.create({",
+        "export const getStoredToken = () =>",
+        "localStorage.getItem(",
+        "export const getStoredCSRF = () =>",
+        "localStorage.getItem(",
+        "getStoredToken();",
+        "getStoredCSRF();",
+        "export const getCurrentUser = () =>",
+        "export const getSystemInfo = () =>",
+        "export const getSystemRoutes = () =>",
+        "export const getHealth = () =>",
+        "export const getDashboard = () =>",
+        "export const getFraud = () =>",
+        "export const getFraudStats = () =>",
+        "export const getTopDistricts = () =>",
+        "export const getRecentAlerts = () =>",
+        "export const getMap = () =>",
+        "export const getMapData = () =>",
+        "export const getHeatMap = () =>",
+        "export const getSecureMapData = () =>",
+        "export const getMapAccessStatus =",
+        "export const getAnalytics = () =>",
+        "export const getDistrictAnalytics =",
+        "export const getDistrictAnalyticsLegacy ="
+      ]
+    },
+    {
+      "file": "frontend\\src\\services\\predictionIntegration.js",
+      "matches": [
+        "getPredictionHistory,",
+        "getPredictionAnalyticsSummary,",
+        "getPredictionDistrictOverview,",
+        "getPredictionDistrictAlerts,",
+        "getPredictionDistrictAnalytics,",
+        "getRealtimePredictionStatus,",
+        "getPredictionCustomerProfiles,",
+        "getPredictionWorkflowHistory,",
+        "getCustomerRiskSummary,",
+        "getTopCustomerRisks,",
+        "getGovernanceSummary,",
+        "getGovernanceAudit,",
+        "getGovernanceApprovals,",
+        "getActionHistory,",
+        "getIncidents,",
+        "predictions: getPredictionHistory,",
+        "analyticsSummary: getPredictionAnalyticsSummary,",
+        "districtOverview: getPredictionDistrictOverview,",
+        "districtAlerts: getPredictionDistrictAlerts,",
+        "districtAnalytics: getPredictionDistrictAnalytics,",
+        "realtimePrediction: getRealtimePredictionStatus,",
+        "customerSummary: getCustomerRiskSummary,",
+        "customerProfiles: getPredictionCustomerProfiles,",
+        "customerTopRisks: getTopCustomerRisks,",
+        "governanceSummary: getGovernanceSummary,"
+      ]
+    }
+  ],
+  "integration_imports": [
+    "frontend\\src\\services\\aiosIntegratedClient.js"
+  ],
+  "files_found": {
+    "backend/app.py": true,
+    "backend/routes/live_insights.py": true,
+    "frontend/src/App.js": true,
+    "frontend/src/App.jsx": false,
+    "frontend/src/services/api.js": true,
+    "frontend/src/services/predictionIntegration.js": true,
+    "frontend/src/services/aiosIntegratedClient.js": true
+  }
+}

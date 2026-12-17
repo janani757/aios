@@ -1,0 +1,30 @@
+.kpi-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:25px;
+}
+
+.kpi-card{
+background:#161b22;
+padding:20px;
+border-radius:12px;
+text-align:center;
+color:white;
+box-shadow:0 0 12px rgba(0,0,0,.3);
+}
+
+.dashboard-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.card{
+background:#161b22;
+padding:20px;
+border-radius:12px;
+color:white;
+height:360px;
+overflow:auto;
+}

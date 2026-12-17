@@ -1,0 +1,194 @@
+﻿{
+    "Project":  "Autonomous Enterprise AIOS",
+    "RunTime":  "2026-12-07 22:57:20",
+    "BackupFolder":  "C:\\Users\\KATHIR\\autonomous-enterprise-aios\\backup_oneshot_20261207_225647",
+    "Results":  [
+                    {
+                        "Task":  "Project structure: backend\\app.py",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Project structure: backend\\routes",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Project structure: backend\\data",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Project structure: frontend\\package.json",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Project structure: frontend\\src\\App.js",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Project structure: frontend\\src\\services\\api.js",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Project structure: frontend\\src\\services\\predictionIntegration.js",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Project structure: frontend\\src\\components",
+                        "Status":  "PASS",
+                        "Details":  "Found"
+                    },
+                    {
+                        "Task":  "Backup",
+                        "Status":  "PASS",
+                        "Details":  "C:\\Users\\KATHIR\\autonomous-enterprise-aios\\backup_oneshot_20261207_225647"
+                    },
+                    {
+                        "Task":  "LivePredictionInsights component",
+                        "Status":  "PRESENT",
+                        "Details":  "Existing component preserved"
+                    },
+                    {
+                        "Task":  "API method getIntegratedSummary",
+                        "Status":  "PASS",
+                        "Details":  "Found in api.js"
+                    },
+                    {
+                        "Task":  "API method getIntegratedDistricts",
+                        "Status":  "PASS",
+                        "Details":  "Found in api.js"
+                    },
+                    {
+                        "Task":  "API method getIntegratedCustomers",
+                        "Status":  "PASS",
+                        "Details":  "Found in api.js"
+                    },
+                    {
+                        "Task":  "API method getIntegratedAlerts",
+                        "Status":  "PASS",
+                        "Details":  "Found in api.js"
+                    },
+                    {
+                        "Task":  "API method getIntegratedHistory",
+                        "Status":  "PASS",
+                        "Details":  "Found in api.js"
+                    },
+                    {
+                        "Task":  "API method getIntegratedNotifications",
+                        "Status":  "PASS",
+                        "Details":  "Found in api.js"
+                    },
+                    {
+                        "Task":  "API method getIntegratedIncidents",
+                        "Status":  "PASS",
+                        "Details":  "Found in api.js"
+                    },
+                    {
+                        "Task":  "Integrated polling hook",
+                        "Status":  "PASS",
+                        "Details":  "Hook found"
+                    },
+                    {
+                        "Task":  "Backend health",
+                        "Status":  "UNAVAILABLE",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "/api/aios/live/integrated/summary",
+                        "Status":  "ERROR",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "/api/aios/live/integrated/districts",
+                        "Status":  "ERROR",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "/api/aios/live/integrated/customers",
+                        "Status":  "ERROR",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "/api/aios/live/integrated/alerts",
+                        "Status":  "ERROR",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "/api/aios/live/integrated/history",
+                        "Status":  "ERROR",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "/api/aios/live/integrated/notifications",
+                        "Status":  "ERROR",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "/api/aios/live/integrated/incidents",
+                        "Status":  "ERROR",
+                        "Details":  "A parameter cannot be found that matches parameter name \u0027SkipHttpErrorCheck\u0027."
+                    },
+                    {
+                        "Task":  "Database audit",
+                        "Status":  "PASS",
+                        "Details":  "Database table counts saved"
+                    },
+                    {
+                        "Task":  "Dashboard analytics source audit",
+                        "Status":  "FOUND",
+                        "Details":  "20 matching source files"
+                    },
+                    {
+                        "Task":  "District map source audit",
+                        "Status":  "FOUND",
+                        "Details":  "49 matching source files"
+                    },
+                    {
+                        "Task":  "Realtime source audit",
+                        "Status":  "FOUND",
+                        "Details":  "15 matching source files"
+                    },
+                    {
+                        "Task":  "Customer risk source audit",
+                        "Status":  "FOUND",
+                        "Details":  "13 matching source files"
+                    },
+                    {
+                        "Task":  "Incidents source audit",
+                        "Status":  "FOUND",
+                        "Details":  "15 matching source files"
+                    },
+                    {
+                        "Task":  "Notifications source audit",
+                        "Status":  "FOUND",
+                        "Details":  "13 matching source files"
+                    },
+                    {
+                        "Task":  "Chatbot source audit",
+                        "Status":  "FOUND",
+                        "Details":  "9 matching source files"
+                    },
+                    {
+                        "Task":  "Frontend production build",
+                        "Status":  "FAILED",
+                        "Details":  "Fix the first compiler error"
+                    },
+                    {
+                        "Task":  "App component wiring",
+                        "Status":  "PASS",
+                        "Details":  "LivePredictionInsights referenced"
+                    }
+                ],
+    "Summary":  {
+                    "Created":  0,
+                    "AuthRequired":  0,
+                    "Missing":  0,
+                    "Failed":  1,
+                    "Passed":  19
+                }
+}

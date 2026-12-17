@@ -1,0 +1,8 @@
+{
+    "total_predictions": 4,
+    "fraud_predictions": 0,
+    "safe_predictions": 4,
+    "pending_reviews": 0,
+    "average_fraud_probability": 0.0737,
+    "total_transaction_amount": 5e+23
+}

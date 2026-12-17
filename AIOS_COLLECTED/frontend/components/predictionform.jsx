@@ -1,0 +1,304 @@
+﻿import React, { useEffect, useState } from "react";
+import {
+    getTransaction,
+    predictFraud,
+    getPredictionHistory,
+    getTransactions,
+    getPredictionDistrictAnalytics,
+    reviewPrediction
+} from "../services/api";
+
+const panel = {
+    background: "#111827",
+    border: "1px solid #293548",
+    borderRadius: 12,
+    padding: 18,
+    color: "#e5e7eb",
+    marginBottom: 16
+};
+
+const field = {
+    background: "#0b1220",
+    border: "1px solid #374151",
+    borderRadius: 7,
+    padding: 11,
+    color: "#fff",
+    width: "100%",
+    boxSizing: "border-box"
+};
+
+const btn = {
+    background: "#2563eb",
+    color: "white",
+    border: 0,
+    borderRadius: 7,
+    padding: "11px 16px",
+    cursor: "pointer"
+};
+
+export default function PredictionForm() {
+    const [mode, setMode] = useState("transaction");
+    const [transactionId, setTransactionId] = useState("");
+    const [amount, setAmount] = useState("");
+    const [hour, setHour] = useState("12");
+    const [deviceScore, setDeviceScore] = useState("80");
+    const [prediction, setPrediction] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [history, setHistory] = useState([]);
+    const [transactions, setTransactions] = useState([]);
+    const [search, setSearch] = useState("");
+    const [districts, setDistricts] = useState([]);
+
+    const refreshData = async () => {
+        try {
+            const [h, t, d] = await Promise.all([
+                getPredictionHistory(),
+                getTransactions({ limit: 10 }),
+                getPredictionDistrictAnalytics()
+            ]);
+            setHistory(h.data.predictions || []);
+            setTransactions(t.data.transactions || []);
+            setDistricts(d.data.districts || []);
+        } catch (e) {
+            console.error("Workspace data load failed", e);
+        }
+    };
+
+    useEffect(() => {
+        refreshData();
+    }, []);
+
+    const runPrediction = async (values) => {
+        setLoading(true);
+        setError("");
+        setPrediction(null);
+
+        try {
+            const response = await predictFraud(values);
+            setPrediction(response.data);
+            await refreshData();
+        } catch (e) {
+            setError(
+                e.response?.data?.error ||
+                e.message ||
+                "Prediction failed"
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const predictById = async () => {
+        if (!transactionId.trim()) {
+            setError("Enter a transaction ID.");
+            return;
+        }
+
+        setLoading(true);
+        setError("");
+        setPrediction(null);
+
+        try {
+            const response = await getTransaction(transactionId);
+            const t = response.data?.data ?? response.data;
+
+            if (!t || t.Amount === undefined) {
+                throw new Error("Transaction not found.");
+            }
+
+            setAmount(String(t.Amount));
+            setHour(String(t.Hour));
+            setDeviceScore(String(t.DeviceScore));
+
+            await runPrediction({
+                transaction_id: Number(t.TransactionID),
+                amount: Number(t.Amount),
+                hour: Number(t.Hour),
+                device_score: Number(t.DeviceScore)
+            });
+        } catch (e) {
+            setError(
+                e.response?.data?.error ||
+                e.message ||
+                "Unable to load transaction."
+            );
+            setLoading(false);
+        }
+    };
+
+    const predictManual = async () => {
+        if (amount === "" || hour === "" || deviceScore === "") {
+            setError("Fill all three values.");
+            return;
+        }
+
+        await runPrediction({
+            amount: Number(amount),
+            hour: Number(hour),
+            device_score: Number(deviceScore)
+        });
+    };
+
+    const searchTransactions = async () => {
+        try {
+            const response = await getTransactions({
+                search,
+                limit: 20
+            });
+            setTransactions(response.data.transactions || []);
+        } catch (e) {
+            setError(e.response?.data?.error || "Search failed.");
+        }
+    };
+
+    const decideReview = async (id, status) => {
+        try {
+            await reviewPrediction(id, status);
+            await refreshData();
+        } catch (e) {
+            setError(e.response?.data?.error || "Review update failed.");
+        }
+    };
+
+    const isFraud = prediction?.prediction === "Fraud";
+
+    return (
+        <div style={{ color: "#e5e7eb" }}>
+            <div style={panel}>
+                <h2 style={{ marginTop: 0 }}>AI Fraud Prediction</h2>
+                <p style={{ color: "#9ca3af" }}>
+                    Predictions are generated by the trained Random Forest model.
+                </p>
+
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
+                    <button style={btn} onClick={() => { setMode("transaction"); setError(""); }}>
+                        Transaction ID
+                    </button>
+                    <button style={{ ...btn, background: "#475569" }} onClick={() => { setMode("manual"); setError(""); }}>
+                        Manual Prediction
+                    </button>
+                </div>
+
+                {mode === "transaction" ? (
+                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                        <input
+                            style={{ ...field, flex: 1, minWidth: 180 }}
+                            value={transactionId}
+                            onChange={e => setTransactionId(e.target.value)}
+                            placeholder="Enter Transaction ID"
+                        />
+                        <button style={btn} disabled={loading} onClick={predictById}>
+                            {loading ? "Analyzing..." : "Predict"}
+                        </button>
+                    </div>
+                ) : (
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12 }}>
+                        <label>Amount (₹)
+                            <input style={field} type="number" min="0" value={amount} onChange={e => setAmount(e.target.value)} />
+                        </label>
+                        <label>Hour (0–23)
+                            <input style={field} type="number" min="0" max="23" value={hour} onChange={e => setHour(e.target.value)} />
+                        </label>
+                        <label>Device Score (0–100)
+                            <input style={field} type="number" min="0" max="100" value={deviceScore} onChange={e => setDeviceScore(e.target.value)} />
+                        </label>
+                        <button style={{ ...btn, alignSelf: "end" }} disabled={loading} onClick={predictManual}>
+                            {loading ? "Analyzing..." : "Analyze"}
+                        </button>
+                    </div>
+                )}
+
+                {error && <p style={{ color: "#f87171" }}>{error}</p>}
+
+                {prediction && (
+                    <div style={{
+                        marginTop: 18,
+                        padding: 16,
+                        borderRadius: 10,
+                        background: isFraud ? "#451a1a" : "#123323",
+                        border: `1px solid ${isFraud ? "#ef4444" : "#22c55e"}`
+                    }}>
+                        <h3 style={{ marginTop: 0 }}>
+                            Model Decision: {prediction.prediction}
+                        </h3>
+                        <p>Fraud Probability: {prediction.fraud_probability == null ? "Unavailable" : `${(prediction.fraud_probability * 100).toFixed(2)}%`}</p>
+                        <p>Model Confidence: {prediction.confidence == null ? "Unavailable" : `${(prediction.confidence * 100).toFixed(2)}%`}</p>
+                        <p>Prediction ID: {prediction.prediction_id}</p>
+                        <p>Review Status: {prediction.review_status}</p>
+                        {prediction.actual_fraud !== null && prediction.actual_fraud !== undefined &&
+                            <p>Dataset Actual Label: {prediction.actual_fraud === 1 ? "Fraud" : "Safe"}</p>}
+                    </div>
+                )}
+            </div>
+
+            <div style={panel}>
+                <h3>Transaction Search</h3>
+                <div style={{ display: "flex", gap: 8 }}>
+                    <input style={field} value={search} onChange={e => setSearch(e.target.value)} placeholder="Search transaction ID or district" />
+                    <button style={btn} onClick={searchTransactions}>Search</button>
+                </div>
+                <div style={{ overflowX: "auto" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 14 }}>
+                        <thead><tr>{["ID", "District", "Amount", "Hour", "Device", "Actual Label"].map(x => <th key={x} style={{ textAlign: "left", padding: 8 }}>{x}</th>)}</tr></thead>
+                        <tbody>
+                            {transactions.map((t, i) => (
+                                <tr key={t.TransactionID || i}>
+                                    <td style={{ padding: 8 }}>{t.TransactionID}</td>
+                                    <td style={{ padding: 8 }}>{t.District}</td>
+                                    <td style={{ padding: 8 }}>₹{Number(t.Amount).toLocaleString("en-IN")}</td>
+                                    <td style={{ padding: 8 }}>{t.Hour}</td>
+                                    <td style={{ padding: 8 }}>{t.DeviceScore}</td>
+                                    <td style={{ padding: 8 }}>{Number(t.Fraud) === 1 ? "Fraud" : "Safe"}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style={panel}>
+                <h3>Prediction History</h3>
+                <div style={{ overflowX: "auto" }}>
+                    <table style={{ width: "100%", borderCollapse: "collapse" }}>
+                        <thead><tr>{["Date", "Transaction", "District", "Prediction", "Probability", "Review"].map(x => <th key={x} style={{ textAlign: "left", padding: 8 }}>{x}</th>)}</tr></thead>
+                        <tbody>
+                            {history.map(item => (
+                                <tr key={item.id}>
+                                    <td style={{ padding: 8 }}>{new Date(item.created_at).toLocaleString()}</td>
+                                    <td style={{ padding: 8 }}>{item.transaction_id || "Manual"}</td>
+                                    <td style={{ padding: 8 }}>{item.district || "—"}</td>
+                                    <td style={{ padding: 8 }}>{item.prediction}</td>
+                                    <td style={{ padding: 8 }}>{item.fraud_probability == null ? "—" : `${(item.fraud_probability * 100).toFixed(1)}%`}</td>
+                                    <td style={{ padding: 8 }}>
+                                        {item.review_status === "PENDING_REVIEW" ? (
+                                            <span>
+                                                <button style={{ ...btn, padding: 6, marginRight: 5 }} onClick={() => decideReview(item.id, "APPROVED")}>Approve</button>
+                                                <button style={{ ...btn, background: "#991b1b", padding: 6 }} onClick={() => decideReview(item.id, "REJECTED")}>Reject</button>
+                                            </span>
+                                        ) : item.review_status}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                {history.length === 0 && <p style={{ color: "#9ca3af" }}>No predictions saved yet.</p>}
+            </div>
+
+            <div style={panel}>
+                <h3>District Prediction Analytics</h3>
+                {districts.length === 0 ? <p>No district predictions yet. Run a transaction ID prediction first.</p> :
+                    districts.map(d => (
+                        <div key={d.district} style={{ padding: 10, borderBottom: "1px solid #293548" }}>
+                            <strong>{d.district}</strong>
+                            <span style={{ marginLeft: 12 }}>Total: {d.predictions}</span>
+                            <span style={{ marginLeft: 12, color: "#f87171" }}>Predicted Fraud: {d.predicted_fraud}</span>
+                            <span style={{ marginLeft: 12, color: "#4ade80" }}>Predicted Safe: {d.predicted_safe}</span>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    );
+}

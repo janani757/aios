@@ -1,0 +1,2 @@
+﻿customer_id,total_transactions,fraud_transactions,risk_score,risk_level,total_amount,last_activity
+CUST-000000,4,0,7.38,LOW,5e+23,2026-12-07T15:34:25.844254+00:00
