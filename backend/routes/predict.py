@@ -42,6 +42,33 @@ def initialize_database():
                 created_at TEXT NOT NULL
             )
         """)
+        # Ensure the integrated live-predictions table exists on fresh deployments.
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS predictions (
+                id TEXT PRIMARY KEY,
+                transaction_id TEXT,
+                customer_id TEXT,
+                district TEXT NOT NULL,
+                amount REAL NOT NULL,
+                hour INTEGER NOT NULL,
+                device_score REAL NOT NULL,
+                payment_method TEXT,
+                prediction TEXT NOT NULL,
+                fraud_probability REAL,
+                confidence REAL,
+                actual_fraud INTEGER,
+                review_status TEXT DEFAULT 'PENDING_REVIEW',
+                created_at TEXT NOT NULL
+            )
+        """)
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS idx_predictions_created
+            ON predictions(created_at)
+        """)
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS idx_predictions_district
+            ON predictions(district)
+        """)
         connection.execute("""
             CREATE INDEX IF NOT EXISTS idx_prediction_district
             ON prediction_records(district)
