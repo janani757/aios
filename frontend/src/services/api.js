@@ -2,7 +2,7 @@ import axios from "axios";
 
 const BASE_URL = (
     process.env.REACT_APP_API_URL ||
-    "http://127.0.0.1:5000"
+    "https://aios-1-vnb7.onrender.com"
 ).replace(/\/+$/, "");
 
 const API = axios.create({
